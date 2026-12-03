@@ -32,6 +32,10 @@
       ansible.builtin.include_role:
         name: setup_terraform
 
+    - name: Set up rclone backup sync
+      ansible.builtin.include_role:
+        name: setup_rclone_sync
+
     - name: Set up for system-wide Tailscale (SSH)
       ansible.builtin.include_role:
         name: setup_system_tailscale

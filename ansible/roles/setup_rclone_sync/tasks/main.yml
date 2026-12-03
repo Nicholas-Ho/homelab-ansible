@@ -1,0 +1,50 @@
+# Set up rclone backup sync to OneDrive (Encrypted).
+# Note: this assumes that the onedrive-crypt remote has been set up.
+
+- name: Ensure directories are created
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: '{{ ansible_facts["user_id"] }}'
+    mode: '0755'
+  loop:
+    - ~/.local/bin
+    - ~/.config/systemd/user
+
+- name: Install rclone exclude patterns
+  ansible.builtin.copy:
+    src: excludes.txt
+    dest: '{{ ansible_facts["user_dir"] }}/.config/rclone/excludes.txt'
+    mode: '0644'
+
+- name: Install backup script
+  ansible.builtin.copy:
+    src: rclone_backup.sh
+    dest: ~/.local/bin/rclone_backup.sh
+    mode: '0755'
+
+- name: Install systemd service
+  ansible.builtin.copy:
+    src: rclone_backup.service
+    dest: ~/.config/systemd/user/rclone_backup.service
+    mode: '0644'
+
+- name: Install systemd timer
+  ansible.builtin.copy:
+    src: rclone_backup.timer
+    dest: ~/.config/systemd/user/rclone_backup.timer
+    mode: '0644'
+
+# - name: Enable lingering
+#   become: true
+#   ansible.builtin.command:
+#     cmd: loginctl enable-linger {{ ansible_user_id }}
+#   changed_when: false
+
+- name: Enable and start backup timer
+  ansible.builtin.systemd_service:
+    name: rclone_backup.timer
+    scope: user
+    enabled: true
+    state: started
+    daemon_reload: true
