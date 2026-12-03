@@ -12,6 +12,10 @@
       ansible.builtin.include_role:
         name: install_terraform
 
+    - name: Install rclone
+      ansible.builtin.include_role:
+        name: install_rclone
+
     - name: Install system-wide Tailscale
       ansible.builtin.include_role:
         name: install_system_tailscale

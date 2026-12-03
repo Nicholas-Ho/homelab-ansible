@@ -1,0 +1,75 @@
+
+- name: Validate target architecture
+  ansible.builtin.assert:
+    that:
+      - target_arch in ['arm64', 'amd64']
+    fail_msg: "target_arch must be either arm64 or amd64"
+
+- name: Install packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - unzip
+      - man-db
+    state: present
+    update_cache: true
+  become: true
+
+- name: Create temporary directory
+  ansible.builtin.file:
+    path: /tmp/rclone
+    state: directory
+    mode: '0755'
+
+- name: Download rclone precompiled binary
+  ansible.builtin.get_url:
+    url: "https://downloads.rclone.org/rclone-current-linux-{{ target_arch }}.zip"
+    dest: "/tmp/rclone/rclone.zip"
+    mode: '0644'
+    force: true
+
+- name: Extract rclone archive
+  ansible.builtin.unarchive:
+    src: /tmp/rclone/rclone.zip
+    dest: /tmp/rclone
+    remote_src: true
+    extra_opts:
+      - -j
+
+- name: Install rclone binary
+  ansible.builtin.copy:
+    src: /tmp/rclone/rclone
+    dest: /usr/bin/rclone
+    remote_src: true
+    owner: root
+    group: root
+    mode: '0755'
+  become: true
+
+- name: Create manpage directory
+  ansible.builtin.file:
+    path: /usr/local/share/man/man1
+    state: directory
+    mode: '0755'
+  become: true
+
+- name: Install rclone manpage
+  ansible.builtin.copy:
+    src: /tmp/rclone/rclone.1
+    dest: /usr/local/share/man/man1/rclone.1
+    remote_src: true
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+
+- name: Update manpage database
+  ansible.builtin.command:
+    cmd: mandb
+  changed_when: false
+  become: true
+
+- name: Remove temporary rclone files
+  ansible.builtin.file:
+    path: /tmp/rclone
+    state: absent
