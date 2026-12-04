@@ -1,7 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 
-/usr/bin/rclone sync "$HOME" onedrive-crypt:home/ \
+BACKUP_HOME=/home/nicholas
+
+/usr/bin/rclone sync "$BACKUP_HOME" onedrive-crypt:home/ \
   --checkers=4 --transfers=4 --onedrive-chunk-size=10M \
-  --exclude-from="$HOME/.config/rclone/excludes.txt" \
-  --backup-dir="onedrive-crypt:incrementals/$(date +%Y%m%d.%H%M%S)"
+  --exclude-from="$BACKUP_HOME/.config/rclone/excludes.txt" \
+  --backup-dir="onedrive-crypt:incrementals/$(date +%Y%m%d.%H%M%S)" \
+  --config="$BACKUP_HOME/.config/rclone/rclone.conf"

@@ -4,45 +4,45 @@
 - name: Set up server node
   hosts: server_hosts
   tasks:
-    - name: Install Docker
-      ansible.builtin.include_role:
-        name: install_docker
+    # - name: Install Docker
+    #   ansible.builtin.include_role:
+    #     name: install_docker
 
-    - name: Install Terraform
-      ansible.builtin.include_role:
-        name: install_terraform
+    # - name: Install Terraform
+    #   ansible.builtin.include_role:
+    #     name: install_terraform
 
-    - name: Install rclone
-      ansible.builtin.include_role:
-        name: install_rclone
+    # - name: Install rclone
+    #   ansible.builtin.include_role:
+    #     name: install_rclone
 
-    - name: Install system-wide Tailscale
-      ansible.builtin.include_role:
-        name: install_system_tailscale
+    # - name: Install system-wide Tailscale
+    #   ansible.builtin.include_role:
+    #     name: install_system_tailscale
 
-    - name: Set up iptables rules
-      ansible.builtin.include_role:
-        name: setup_iptables
+    # - name: Set up iptables rules
+    #   ansible.builtin.include_role:
+    #     name: setup_iptables
 
-    - name: Set up for Compose
-      ansible.builtin.include_role:
-        name: setup_compose
+    # - name: Set up for Compose
+    #   ansible.builtin.include_role:
+    #     name: setup_compose
 
-    - name: Set up for Terraform
-      ansible.builtin.include_role:
-        name: setup_terraform
+    # - name: Set up for Terraform
+    #   ansible.builtin.include_role:
+    #     name: setup_terraform
 
     - name: Set up rclone backup sync
       ansible.builtin.include_role:
         name: setup_rclone_sync
 
-    - name: Set up for system-wide Tailscale (SSH)
-      ansible.builtin.include_role:
-        name: setup_system_tailscale
+#     - name: Set up for system-wide Tailscale (SSH)
+#       ansible.builtin.include_role:
+#         name: setup_system_tailscale
 
-    - name: Install general packages
-      ansible.builtin.apt:
-        name:
-          - tmux
-        update_cache: true
-      become: true
+#     - name: Install general packages
+#       ansible.builtin.apt:
+#         name:
+#           - tmux
+#         update_cache: true
+#       become: true

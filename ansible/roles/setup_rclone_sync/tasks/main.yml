@@ -5,35 +5,47 @@
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    owner: '{{ ansible_facts["user_id"] }}'
+    owner: root
+    group: root
     mode: '0755'
   loop:
-    - ~/.local/bin
-    - ~/.config/systemd/user
+    - /usr/local/bin
+    - /etc/systemd/system
+  become: true
 
 - name: Install rclone exclude patterns
   ansible.builtin.copy:
     src: excludes.txt
     dest: '{{ ansible_facts["user_dir"] }}/.config/rclone/excludes.txt'
+    owner: '{{ ansible_facts["user_id"] }}'
     mode: '0644'
 
 - name: Install backup script
   ansible.builtin.copy:
     src: rclone_backup.sh
-    dest: ~/.local/bin/rclone_backup.sh
+    dest: /usr/local/bin/rclone_backup.sh
+    owner: root
+    group: root
     mode: '0755'
+  become: true
 
 - name: Install systemd service
   ansible.builtin.copy:
     src: rclone_backup.service
-    dest: ~/.config/systemd/user/rclone_backup.service
+    dest: /etc/systemd/system/rclone_backup.service
+    owner: root
+    group: root
     mode: '0644'
+  become: true
 
 - name: Install systemd timer
   ansible.builtin.copy:
     src: rclone_backup.timer
-    dest: ~/.config/systemd/user/rclone_backup.timer
+    dest: /etc/systemd/system/rclone_backup.timer
+    owner: root
+    group: root
     mode: '0644'
+  become: true
 
 # - name: Enable lingering
 #   become: true
@@ -44,7 +56,8 @@
 - name: Enable and start backup timer
   ansible.builtin.systemd_service:
     name: rclone_backup.timer
-    scope: user
+    scope: system
     enabled: true
     state: started
     daemon_reload: true
+  become: true

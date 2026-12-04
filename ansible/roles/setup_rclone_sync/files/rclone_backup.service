@@ -1,6 +1,8 @@
 [Unit]
 Description=Rclone OneDrive encrypted backup
+Wants=network-online.target
+After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=%h/.local/bin/rclone_backup.sh
+ExecStart=/usr/local/bin/rclone_backup.sh
