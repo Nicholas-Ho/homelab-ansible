@@ -1,0 +1,7 @@
+.cache/**
+.local/share/Trash/**
+**/node_modules/**
+**/.npm/**
+**/.docker/buildx/**
+**/venv/**
+**/.venv/**

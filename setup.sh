@@ -18,7 +18,7 @@ case "$1" in
       ;;
     --remote)
       INVENTORY_INI="ansible/inventory/remote.ini"
-      ANSIBLE_CMD="ansible-playbook -i $INVENTORY_INI ansible/playbook.yaml -b"
+      ANSIBLE_CMD="ansible-playbook -i $INVENTORY_INI ansible/playbook.yaml"
       ;;
 esac
 
